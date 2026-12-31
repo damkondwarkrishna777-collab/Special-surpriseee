@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A Magical Journey for Gauri ❤️ | New Year 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:Quicksand,system-ui,sans-serif;color:#6b2d5c;background:linear-gradient(#8fd3ff,#ffd6ea 70%,#fff)}
+#night,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#night{background:linear-gradient(#070b2e,#2b2466 60%,#8a4f91);opacity:0;transition:opacity 3s}
+.night #night{opacity:1}
+#fx{z-index:4}
+#world{position:fixed;inset:0;display:flex;width:500vw;z-index:1;transition:transform 4.5s cubic-bezier(.45,0,.35,1)}
+.scene{position:relative;width:100vw;height:100%;overflow:hidden}
+.scene:before{content:"";position:absolute;left:-5%;right:-5%;bottom:-8vh;height:30vh;border-radius:50% 50% 0 0/35% 35% 0 0;background:linear-gradient(#ffe3f1,#f7a9d0)}
+.scene:nth-child(2):before{background:linear-gradient(#cdf5d8,#83cfa5)}
+.scene:nth-child(n+4):before{background:linear-gradient(#7565b5,#2b2466)}
+.card{position:absolute;top:10vh;left:50%;transform:translateX(-50%) scale(.7);width:min(88vw,620px);padding:22px;text-align:center;border-radius:32px;background:#fffc;border:4px solid #ffb6da;box-shadow:0 0 35px #ff8fcb,0 0 70px #8fd3ff,0 18px 30px #0003;font:700 clamp(1.4rem,5vw,2.5rem)/1.35 'Dancing Script',cursive;opacity:0;transition:1.4s;z-index:3}
+.card.show{opacity:1;transform:translateX(-50%) scale(1)}
+.deco{position:absolute;font-size:clamp(1.6rem,6vmin,3.4rem);animation:float 3s ease-in-out infinite alternate;filter:drop-shadow(0 8px 6px #0003)}
+@keyframes float{to{translate:0 -18px;rotate:8deg}}
+/* gate */
+#gate{position:absolute;bottom:14vh;left:50%;translate:-50%;width:min(80vw,52vh);height:52vh;perspective:900px;z-index:2}
+#arch{position:absolute;inset:-7vh -22px 0;border:18px solid #fff;border-bottom:0;border-radius:50% 50% 0 0/45% 45% 0 0;box-shadow:0 0 30px #ff9fd2}
+.door{position:absolute;bottom:0;width:50%;height:88%;background:repeating-linear-gradient(90deg,#ff9fce 0 8px,#fff6 8px 12px,transparent 12px 26px);border:6px solid #ff8cc4;border-radius:80% 0 0 0/35% 0 0 0;transform-origin:left;transition:transform 2.5s ease-in-out}
+.door.r{right:0;transform-origin:right;border-radius:0 80% 0 0/0 35% 0 0}
+.open .door{transform:rotateY(-108deg)}.open .door.r{transform:rotateY(108deg)}
+/* Gauri */
+#gauri{position:fixed;left:50%;bottom:6vh;height:min(34vh,330px);translate:-50%;z-index:3;transition:scale 2.2s,bottom 2.2s;filter:drop-shadow(0 12px 8px #0004)}
+#gauri svg{height:100%;overflow:visible}
+.leg,.arm{transform-box:fill-box;transform-origin:50% 8%}
+.walk .leg,.walk .arm{animation:swing .6s ease-in-out infinite alternate}
+.walk .b{animation-direction:alternate-reverse}
+.walk svg{animation:bob .3s ease-in-out infinite alternate}
+@keyframes swing{from{rotate:18deg}to{rotate:-18deg}}
+@keyframes bob{to{translate:0 -6px}}
+/* 3D gifts */
+.box{position:absolute;width:var(--s);height:var(--s);transform-style:preserve-3d;transform:rotateX(-18deg) rotateY(-30deg)}
+.box i{position:absolute;inset:0;background:linear-gradient(90deg,#0000 42%,#fff 42% 58%,#0000 58%),var(--c);box-shadow:inset 0 0 18px #0003;transform:translateZ(calc(var(--s)/2))}
+.box i:nth-child(2){transform:rotateY(90deg) translateZ(calc(var(--s)/2));filter:brightness(.75)}
+.box i:nth-child(3){transform:rotateX(90deg) translateZ(calc(var(--s)/2));filter:brightness(1.18)}
+.box b{position:absolute;top:calc(var(--s)*-.55);left:15%;font-size:calc(var(--s)*.55)}
+.bounce{animation:hop 1.5s ease-in-out infinite alternate}
+@keyframes hop{to{translate:0 -20px}}
+.glow{filter:drop-shadow(0 0 14px #fff)}
+/* UI */
+button{font:700 1rem Quicksand,sans-serif;cursor:pointer;border:0;border-radius:40px;padding:13px 24px;color:#fff;background:linear-gradient(135deg,#ff6fb5,#6dbdf5);box-shadow:0 0 25px #ff9fd2}
+button:focus-visible{outline:3px solid #6b2d5c}
+#intro{position:fixed;top:5vh;left:0;right:0;text-align:center;z-index:5;padding:0 16px}
+#intro h1,#end h1{font:700 clamp(2rem,9vw,4rem) 'Dancing Script',cursive}
+#intro p{font-weight:700;margin:6px 0 14px}
+#surprise{position:fixed;top:40vh;left:50%;translate:-50%;z-index:6;width:max-content;max-width:92vw;animation:pulse 1s infinite alternate}
+@keyframes pulse{to{scale:1.08}}
+#end{position:fixed;inset:7vh 12px auto;z-index:5;text-align:center;color:#fff;text-shadow:0 0 18px #ff5fad}
+#end p{font-weight:700;font-size:clamp(1rem,4vw,1.4rem);margin:8px}
+#sign{font:700 clamp(1.8rem,7vw,3rem) 'Dancing Script',cursive;min-height:1.5em}
+#heart{font-size:4rem;animation:pulse .7s infinite alternate}
+#bar{position:fixed;bottom:calc(6px + env(safe-area-inset-bottom));left:50%;translate:-50%;z-index:7;display:flex;gap:8px;align-items:center;padding:5px 10px;background:#fffd;border-radius:30px;white-space:nowrap}
+#bar button{padding:5px 9px;box-shadow:none}
+#vol{width:70px}
+#dots span{opacity:.25}#dots span.on{opacity:1}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="night"></div>
+<main id="world">
+ <section class="scene">
+  <div id="gate"><div id="arch"></div><div class="door"></div><div class="door r"></div></div>
+ </section>
+ <section class="scene"><div class="card" id="c1"></div></section>
+ <section class="scene"><div class="card" id="c2">Keep smiling always 😊</div></section>
+ <section class="scene" id="gifts"><div class="card" id="c3">A Little World of Happiness for You, Gauri ❤️</div></section>
+ <section class="scene"></section>
+</main>
+<canvas id="fx"></canvas>
+<div id="gauri"></div>
+<div id="intro">
+ <h1>Hey Gauriiii! ❤️</h1>
+ <p>Someone has planned a little surprise for you...</p>
+ <button id="start">Start Journey ✨</button>
+</div>
+<button id="surprise" hidden>Click Here for Your Surprise ✨</button>
+<div id="end" hidden>
+ <h1>HAPPY NEW YEAR 2027 🎉❤️</h1>
+ <p>May your smile always shine brighter than the stars. ✨</p>
+ <div id="sign"></div>
+ <div id="heart">💖</div>
+ <button id="replay">Replay journey</button>
+</div>
+<nav id="bar">
+ <span id="dots"><span class="on">💗</span><span>💗</span><span>💗</span><span>💗</span><span>💗</span></span>
+ <button id="play" aria-label="Play or pause music">⏯</button>
+ <button id="mute" aria-label="Mute or unmute">🔊</button>
+ <input id="vol" type="range" min="0" max="1" step=".05" value=".6" aria-label="Volume">
+</nav>
+<script>
+const $=s=>document.querySelector(s), wait=ms=>new Promise(r=>setTimeout(r,ms)), rnd=(a,b)=>a+Math.random()*(b-a);
+
+/* MUSIC: MP3 file is in the same root folder as index.html */
+const FINAL_START=0; // seconds into final.mp3 where your favourite part begins
+const bgm=new Audio('./dilruba-dilnasheen.mp3'), finale=new Audio('./dilruba-dilnasheen.mp3');
+bgm.loop=finale.loop=true;
+bgm.preload='auto'; finale.preload='auto';
+[bgm,finale].forEach(a=>a.addEventListener('error',()=>console.error('Music failed to load:', a.src)));
+let track=bgm, muted=false, paused=false, ac;
+const setVol=()=>[bgm,finale].forEach(a=>{a.volume=+$('#vol').value;a.muted=muted});
+const playTrack=()=>{if(!paused)track.play().catch(()=>{})};
+$('#vol').oninput=setVol;
+$('#mute').onclick=()=>{muted=!muted;$('#mute').textContent=muted?'🔇':'🔊';setVol()};
+$('#play').onclick=()=>{paused=!paused;paused?track.pause():playTrack()};
+
+/* Gauri */
+const limb=(c,x,y,w,h,col,shoe)=>`<g class="${c}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w/2}" fill="${col}"/>${shoe?`<ellipse cx="${x+w/2+3}" cy="${y+h}" rx="11" ry="7" fill="#e8559a"/>`:''}</g>`;
+$('#gauri').innerHTML=`<svg viewBox="0 0 160 260">
+<path d="M32 70Q25 5 80 8T128 70Q145 145 118 165Q80 185 42 165Q15 145 32 70" fill="#4a2633"/>
+${limb('leg',61,190,14,55,'#f6c3a5',1)}${limb('leg b',85,190,14,55,'#f6c3a5',1)}
+${limb('arm b',47,125,12,60,'#f6c3a5')}${limb('arm',101,125,12,60,'#f6c3a5')}
+<path d="M62 118H98L128 205Q80 225 32 205Z" fill="#ff9fcb"/><path d="M39 190Q80 208 121 190" stroke="#fff" stroke-width="5" fill="none"/>
+<circle cx="80" cy="73" r="46" fill="#ffd4b8"/>
+<path d="M33 72Q35 22 82 25Q125 27 128 72Q100 65 88 40Q70 68 33 72" fill="#4a2633"/>
+<g fill="#3a1d2b"><ellipse cx="63" cy="80" rx="6" ry="8"/><ellipse cx="97" cy="80" rx="6" ry="8"/></g>
+<g fill="#fff"><circle cx="65" cy="77" r="2.5"/><circle cx="99" cy="77" r="2.5"/></g>
+<g fill="#ff8fa8" opacity=".55"><circle cx="51" cy="95" r="8"/><circle cx="109" cy="95" r="8"/></g>
+<path d="M68 97Q80 110 92 97" stroke="#a83b5b" stroke-width="3" fill="none" stroke-linecap="round"/>
+<text x="102" y="42" font-size="30">🎀</text></svg>`;
+
+/* decorations */
+function deco(scene,list,n,top,h){for(let i=0;i<n;i++){const e=document.createElement('span');e.className='deco';e.textContent=list[i%list.length];e.style.cssText=`left:${(i*97/n)+rnd(0,4)}%;top:${top+rnd(0,h)}%;animation-delay:-${rnd(0,3)}s`;scene.append(e)}}
+const S=document.querySelectorAll('.scene');
+deco(S[0],['☁️','🎈','⭐','☁️'],10,2,28);deco(S[0],['🌸','🌷','✨'],14,70,12);
+deco(S[1],['🌸','💖','✨','🌺'],14,42,40);
+deco(S[2],['🦋','✨','🦋','⭐'],14,35,25);deco(S[2],['🌷','🌸','🌻','🌼'],18,70,14);
+deco(S[3],['🎈','✨','💗','🎀'],10,30,15);deco(S[4],['⭐','✨','💗'],18,3,55);
+
+/* gift room */
+const colors=['#ff7ab8','#69c4f5','#b69cff','#ffd66b','#ff8f8f','#7fdcb5'], toys=['🐼','💐','🍫','🧸','💝','🧁','🎀','👜','🎂'];
+for(let i=0;i<18;i++){const b=document.createElement('div'),row=i%3,s=13-row*2;
+ b.className='box '+(i%4==0?'bounce':i%5==0?'glow':'');
+ b.style.cssText=`--s:min(${s}vw,${s}vh);--c:${colors[i%6]};left:${(i*37)%92+1}%;bottom:${9+(2-row)*8}%;z-index:${row}`;
+ b.innerHTML=`<i></i><i></i><i></i><b>${toys[i%9]}</b>`;$('#gifts').append(b)}
+deco(S[3],toys,9,52,8);
+
+/* particles and fireworks */
+const cv=$('#fx'),g=cv.getContext('2d');let P=[],W,H;
+const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};size();onresize=size;
+let tick=0;
+(function loop(){
+ g.clearRect(0,0,W,H);
+ if(++tick%14==0)P.push({x:rnd(0,W),y:H+20,vx:rnd(-.4,.4),vy:rnd(-1.6,-.7),life:400,t:['💗','✨','🌸'][tick%3]});
+ P=P.filter(p=>p.life-->0);
+ for(const p of P){p.x+=p.vx;p.y+=p.vy;g.globalAlpha=Math.min(1,p.life/40);
+  if(p.t){g.font='18px serif';g.fillText(p.t,p.x,p.y)}
+  else{p.vy+=.035;p.vx*=.985;p.vy*=.985;g.strokeStyle=p.c;g.lineWidth=2.5;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x-p.vx*4,p.y-p.vy*4);g.stroke()}}
+ g.globalAlpha=1;requestAnimationFrame(loop)})();
+function boom(){
+ if(!muted&&ac){const b=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);
+  const s=ac.createBufferSource(),v=ac.createGain();s.buffer=b;v.gain.value=$('#vol').value*.25;s.connect(v).connect(ac.destination);s.start()}
+ const x=rnd(W*.12,W*.88),y=rnd(H*.12,H*.5),c=['#ff6fc1','#69c4ff','#fff','#ffd66b','#c38bff'][Math.random()*5|0],n=W<600?60:110;
+ for(let i=0;i<n;i++){const a=i/n*6.283,v=rnd(1.5,6);P.push({x,y,c,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:rnd(50,100)})}}
+
+/* story */
+async function type(el,text){el.textContent='';for(const ch of Array.from(text)){el.textContent+=ch;await wait(75)}}
+async function walkTo(i){
+ document.querySelectorAll('.card').forEach(c=>c.classList.remove('show'));
+ $('#gauri').classList.add('walk');$('#world').style.transform=`translateX(-${i*100}vw)`;
+ if(i>2)document.body.classList.add('night');
+ await wait(4600);$('#gauri').classList.remove('walk');
+ document.querySelectorAll('#dots span').forEach((d,n)=>d.classList.toggle('on',n<=i));
+}
+$('#start').onclick=async()=>{
+ $('#intro').hidden=true;
+ ac=new (window.AudioContext||window.webkitAudioContext)();
+ setVol();playTrack();
+ finale.muted=true;finale.play().then(()=>{if(track!==finale)finale.pause();finale.muted=muted}).catch(()=>{}); // unlock for phones
+ const G=$('#gauri');
+ $('#gate').classList.add('open');await wait(2200);
+ G.classList.add('walk');G.style.scale=.7;G.style.bottom='16vh';await wait(2500);
+ G.style.scale=1;G.style.bottom='6vh';
+ await walkTo(1);$('#c1').classList.add('show');await type($('#c1'),'Thank uuuuu sooo much Gauriiiiiii for everything ❤️');await wait(3000);
+ await walkTo(2);$('#c2').classList.add('show');await wait(4500);
+ await walkTo(3);$('#c3').classList.add('show');await wait(7000);
+ await walkTo(4);$('#surprise').hidden=false;
+};
+$('#surprise').onclick=async()=>{
+ $('#surprise').hidden=true;
+ for(let i=0;i<22;i++){boom();if(i%3==0)boom();await wait(320)}
+ await wait(1500);
+ $('#gauri').classList.add('walk');await wait(2500);$('#gauri').classList.remove('walk');
+ bgm.pause();track=finale;try{finale.currentTime=FINAL_START}catch(e){}playTrack();
+ $('#gauri').style.scale=.75;$('#end').hidden=false;
+ setInterval(()=>{if(!document.hidden)boom()},1500);
+ await wait(1500);type($('#sign'),'from Krishnaaa 😊');
+};
+$('#replay').onclick=()=>location.reload();
+</script>
+</body>
+</html>
